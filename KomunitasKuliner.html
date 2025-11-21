@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PecintaKuliner — Komunitas Kuliner</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f7fb;
+        --card: white;
+        --muted: lab(74.49% 5.58 -14.09);
+        --glass: rgba(15, 23, 42, 0.04);
+        --accent-1: #06b6d4; 
+        --accent-2: #7c3aed; 
+        --accent-3: rgb(247, 196, 166); 
+        --radius: 12px;
+        --shadow: 0 6px 18px rgba(12, 15, 30, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, Segoe UI, Roboto, Arial;
+        background: var(--bg);
+        color: #0f1724;
+        padding: 22px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 20px;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(2, 6, 23, 0.04);
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 800;
+      }
+      .brand .meta {
+        font-weight: 700;
+      }
+
+      .nav {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .nav button {
+        background: transparent;
+        border: 0;
+        padding: 10px;
+        border-radius: 10px;
+        text-align: left;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .nav button.active {
+        background: linear-gradient(
+          90deg,
+          rgba(124, 58, 237, 0.08),
+          rgba(6, 182, 212, 0.06)
+        );
+        color: var(--accent-2);
+      }
+
+      .search {
+        margin-top: 12px;
+      }
+      .search input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(2, 6, 23, 0.06);
+        background: transparent;
+      }
+
+      /* MAIN */
+      .main {
+        min-height: 480px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .hero {
+        background: linear-gradient(90deg, #ffffff, #fbfdff);
+        padding: 18px;
+        border-radius: 14px;
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        box-shadow: var(--shadow);
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .hero p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .primary-btn {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 0;
+        background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      /* grid */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .card {
+        background: var(--card);
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(2, 6, 23, 0.04);
+        box-shadow: var(--shadow);
+      }
+      .card h3 {
+        margin: 0 0 8px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* article list */
+      .article-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .article-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .article-item img {
+        width: 84px;
+        height: 64px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+
+      /* recipes */
+      .recipe-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .recipe-card {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .recipe-card img {
+        width: 90px;
+        height: 70px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+
+      /* reviews */
+      .reviews {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .review-item {
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px dashed rgba(2, 6, 23, 0.04);
+      }
+      .stars {
+        color: var(--accent-3);
+        font-weight: 700;
+      }
+
+      /* forum */
+      .forum-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .forum-post {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(2, 6, 23, 0.04);
+      }
+
+      /* bookmark */
+      .bookmark-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      /* responsive */
+      @media (max-width: 900px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+        .grid-3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .recipe-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .recipe-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav {
+          flex-direction: row;
+          overflow: auto;
+        }
+      }
+
+      /* micro */
+      .pill {
+        display: inline-block;
+        padding: 6px 8px;
+        border-radius: 999px;
+        background: rgba(124, 58, 237, 0.06);
+        font-weight: 600;
+      }
+      .small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .small-btn {
+        padding: 6px 8px;
+        border-radius: 8px;
+        border: 1px solid rgba(2, 6, 23, 0.06);
+        background: transparent;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">PK</div>
+          <div>
+            <div class="meta">PecintaKuliner</div>
+            <div class="small">Eksplor kuliner dan berbagi resep</div>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <button data-view="home" class="active">Beranda</button>
+          <button data-view="artikel">Artikel</button>
+          <button data-view="resep">Resep</button>
+          <button data-view="review">Review</button>
+          <button data-view="forum">Forum Diskusi</button>
+          <button data-view="bookmark">Bookmark</button>
+        </nav>
+
+        <div class="search">
+          <input
+            id="globalSearch"
+            placeholder="Cari resep, artikel, atau topik..."
+          />
+        </div>
+
+        <div style="margin-top: 12px" class="small">
+          Logged: <strong id="loggedUser">Guest</strong> •
+          <span class="pill">Local</span>
+        </div>
+        <div style="margin-top: 10px">
+          <button id="logoutBtn" class="small-btn" style="display: none">
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="top">
+          <div class="hero">
+            <div style="flex: 1">
+              <h1>Halo, Para Pecinta Kuliner! 🍽</h1>
+              <p>
+                Temukan baca artikel baru, resep baru, dan diskusi bersama
+                komunitas.
+              </p>
+            </div>
+            <div>
+              <button class="primary-btn" id="quickAdd">Tambah Resep</button>
+            </div>
+          </div>
+        </div>
+
+        <section id="views">
+          <!-- HOME: show feed when logged out too -->
+          <div class="view" id="home">
+            <div class="card" style="margin-bottom: 12px">
+              <h3>Highlight</h3>
+              <div style="display: flex; gap: 12px">
+                <div style="flex: 1">
+                  <h4>Artikel terbaru</h4>
+                  <div id="homeArticles" class="article-list"></div>
+                </div>
+                <div style="width: 320px">
+                  <h4>Resep populer</h4>
+                  <div id="homeRecipes"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Forum terbaru</h3>
+              <div id="homeForum" class="forum-list"></div>
+            </div>
+
+            <!-- Keep login card for quick access -->
+            <div
+              class="card"
+              style="
+                max-width: 380px;
+                margin: 18px auto;
+                text-align: center;
+                padding: 16px;
+              "
+            >
+              <h2 style="margin-bottom: 12px">Masuk ke PecintaKuliner</h2>
+              <form id="loginFormInline">
+                <input
+                  id="loginUserInline"
+                  placeholder="Email / Username"
+                  required
+                />
+                <input
+                  type="password"
+                  id="loginPassInline"
+                  placeholder="Password"
+                  required
+                />
+                <div style="margin-top: 8px">
+                  <button class="primary-btn" type="submit">Masuk</button>
+                </div>
+              </form>
+              <p style="margin-top: 12px">
+                Belum punya akun?
+                <a href="#" onclick="showView('register')">Daftar</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- ARTIKEL -->
+          <div class="view" id="artikel" style="display: none">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 12px;
+              "
+            >
+              <h2>Semua Artikel</h2>
+              <div class="controls">
+                <button id="addArticleBtn" class="primary-btn">
+                  Buat Artikel
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div style="margin: 8px 0" class="small">
+                Filter: <span class="pill">Sehat</span>
+                <span class="pill">Tradisional</span>
+                <span class="pill">Streetfood</span>
+              </div>
+              <div class="article-list" id="articleList"></div>
+            </div>
+          </div>
+
+          <!-- RESEP -->
+          <div class="view" id="resep" style="display: none">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 12px;
+              "
+            >
+              <h2>Resep</h2>
+              <div>
+                <button class="primary-btn" id="openAddRecipe">
+                  Buat Resep
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div
+                style="
+                  display: flex;
+                  gap: 12px;
+                  align-items: center;
+                  margin-bottom: 12px;
+                "
+              >
+                <input
+                  id="filterTime"
+                  placeholder="Filter: waktu (mis. <=30m)"
+                  style="
+                    flex: 1;
+                    padding: 8px;
+                    border-radius: 8px;
+                    border: 1px solid rgba(2, 6, 23, 0.04);
+                  "
+                />
+                <select
+                  id="sortRecipe"
+                  style="
+                    padding: 8px;
+                    border-radius: 8px;
+                    border: 1px solid rgba(2, 6, 23, 0.04);
+                  "
+                >
+                  <option value="pop">Terpopuler</option>
+                  <option value="new">Terbaru</option>
+                  <option value="time">Waktu</option>
+                </select>
+              </div>
+              <div class="recipe-grid" id="recipeList"></div>
+            </div>
+          </div>
+
+          <!-- REVIEW -->
+          <div class="view" id="review" style="display: none">
+            <div style="display: flex; gap: 12px">
+              <div style="flex: 1">
+                <h2>Review Makanan</h2>
+                <div class="reviews" id="reviewList"></div>
+              </div>
+              <div style="width: 320px">
+                <div class="card">
+                  <h3>Tulis Review</h3>
+                  <form id="reviewForm">
+                    <input
+                      id="rName"
+                      placeholder="Nama"
+                      required
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        border-radius: 8px;
+                        margin-bottom: 8px;
+                        border: 1px solid rgba(2, 6, 23, 0.04);
+                      "
+                    />
+                    <input
+                      id="rTitle"
+                      placeholder="Judul review"
+                      required
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        border-radius: 8px;
+                        margin-bottom: 8px;
+                        border: 1px solid rgba(2, 6, 23, 0.04);
+                      "
+                    />
+                    <div style="margin-bottom: 8px">
+                      Rating:
+                      <select id="rRate">
+                        <option>5</option>
+                        <option>4</option>
+                        <option>3</option>
+                        <option>2</option>
+                        <option>1</option>
+                      </select>
+                    </div>
+                    <textarea
+                      id="rText"
+                      placeholder="Ceritakan pengalamanmu..."
+                      rows="4"
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        border-radius: 8px;
+                        margin-bottom: 8px;
+                        border: 1px solid rgba(2, 6, 23, 0.04);
+                      "
+                    ></textarea>
+                    <button class="primary-btn" type="submit">
+                      Kirim Review
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORUM -->
+          <div class="view" id="forum" style="display: none">
+            <div style="display: flex; gap: 12px">
+              <div style="flex: 1">
+                <h2>Forum Diskusi</h2>
+                <div class="forum-list" id="forumList"></div>
+              </div>
+              <div style="width: 320px">
+                <div class="card">
+                  <h3>Buat Topik</h3>
+                  <form id="forumForm">
+                    <input
+                      id="fName"
+                      placeholder="Nama"
+                      required
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        border-radius: 8px;
+                        margin-bottom: 8px;
+                        border: 1px solid rgba(2, 6, 23, 0.04);
+                      "
+                    />
+                    <input
+                      id="fTitle"
+                      placeholder="Judul topik"
+                      required
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        border-radius: 8px;
+                        margin-bottom: 8px;
+                        border: 1px solid rgba(2, 6, 23, 0.04);
+                      "
+                    />
+                    <textarea
+                      id="fText"
+                      placeholder="Tanyakan sesuatu..."
+                      rows="4"
+                      style="
+                        width: 100%;
+                        padding: 8px;
+                        border-radius: 8px;
+                        margin-bottom: 8px;
+                        border: 1px solid rgba(2, 6, 23, 0.04);
+                      "
+                    ></textarea>
+                    <button class="primary-btn" type="submit">
+                      Buat Topik
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOOKMARK -->
+          <div class="view" id="bookmark" style="display: none">
+            <h2>Bookmark</h2>
+            <div class="bookmark-grid" id="bookmarkList"></div>
+          </div>
+
+          <!-- REGISTER PAGE -->
+          <div class="view" id="register" style="display: none">
+            <div
+              class="card"
+              style="
+                max-width: 380px;
+                margin: 60px auto;
+                padding: 24px;
+                text-align: center;
+              "
+            >
+              <h2 style="margin-bottom: 16px">Daftar Akun Baru</h2>
+              <form id="registerForm">
+                <input id="regUser" placeholder="Email / Username" required />
+                <input
+                  type="password"
+                  id="regPass"
+                  placeholder="Password"
+                  required
+                />
+                <button class="primary-btn" type="submit">Daftar</button>
+              </form>
+              <p style="margin-top: 12px">
+                Sudah punya akun?
+                <a href="#" onclick="showView('home')">Masuk</a>
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="articleTpl">
+      <div class="article-item card">
+        <img class="thumb" src="" alt="" />
+        <div style="flex: 1">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: start;
+            "
+          >
+            <strong class="title"></strong>
+            <div style="display: flex; gap: 8px">
+              <button class="bookmark-btn small-btn">🔖</button>
+              <button class="edit-article small-btn" title="Edit">✏️</button>
+              <button class="del-article small-btn" title="Hapus">🗑️</button>
+            </div>
+          </div>
+          <div class="small meta"></div>
+          <p class="excerpt muted"></p>
+        </div>
+      </div>
+    </template>
+
+    <template id="recipeTpl">
+      <div class="recipe-card card">
+        <img class="thumb" src="" alt="" />
+        <div style="flex: 1">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <strong class="title"></strong>
+            <div class="small r-time"></div>
+          </div>
+          <div class="muted desc"></div>
+          <div
+            style="
+              margin-top: 8px;
+              display: flex;
+              gap: 8px;
+              align-items: center;
+            "
+          >
+            <button class="primary-btn small viewBtn">Lihat</button>
+            <button class="bookmark-btn small-btn">🔖</button>
+            <button class="edit-recipe small-btn">✏️</button>
+            <button class="del-recipe small-btn">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script>
+      // --- initial sample data
+      const defaultArticles = [
+        {
+          id: 1,
+          title: "Rahasia Bumbu Kacang Sate Madura",
+          meta: "oleh Jordan • 3 hari lalu",
+          excerpt: "Kelezatan Sate Madura — bumbu kacang yang khas...",
+          img: "https://wiratech.co.id/wp-content/uploads/2019/02/bumbu-sate-madura.jpg",
+        },
+          {
+          id: 2,
+          title: "Bakso Mana yang Lebih Enak?",
+          meta: "oleh Samuel • 5 hari lalu",
+          excerpt: "Pembuatan Bakso dari setiap kota itu beda-beda.",
+          img: "https://d1vbn70lmn1nqe.cloudfront.net/prod/wp-content/uploads/2023/08/02034124/ini-resep-bakso-malang-lezat-yang-menggugah-selera-halodoc.jpg",
+        },
+        {
+          id: 3,
+          title: "Streetfood: Nikmat dalam Genggaman",
+          meta: "oleh Sunny • 1 minggu lalu",
+          excerpt: "Kisah penjual keliling dan resep yang turun-temurun.",
+          img: "https://shintaries.com/wp-content/uploads/2013/04/streetfood.jpg",
+        },
+      ];
+
+      const defaultRecipes = [
+        {
+          id: 11,
+          title: "Nasi Goreng Simpel",
+          desc: "Nasi goreng dengan bahan seadanya dijamin enak",
+          time: "10m",
+          img: "https://delishglobe.com/wp-content/uploads/2024/12/Nasi-Goreng-Fried-Rice.png",
+        },
+        {
+          id: 12,
+          title: "Pempek Palembang",
+          desc: "Resep tradisional dijamin gampang",
+          time: "75m",
+          img: "https://lingkar.news/wp-content/uploads/2023/03/Aneka-Resep-Pempek-Makanan-Tradisional-Khas-Palembang.jpg",
+        },
+        {
+          id: 13,
+          title: "Bolu Ketan Hitam Keju Lumer",
+          desc: "Manis lembut, cocok untuk cemilan",
+          time: "120m",
+          img: "https://ik.trn.asia/uploads/2025/07/1752454780592.jpeg",
+        },
+      ];
+
+      const defaultForum = [
+        {
+          id: 201,
+          name: "Rina",
+          title: "Rekomendasi bakso enak?",
+          text: "Tempat bakso terenak di Surabaya?",
+          time: "2 jam lalu",
+        },
+        {
+          id: 202,
+          name: "Jace",
+          title: "Teknik gulung kimbab rapi?",
+          text: "Butuh tips gulung rapi...",
+          time: "1 hari lalu",
+        },
+      ];
+      const defaultReviews = [
+        {
+          id: 301,
+          name: "Sean",
+          title: "Warung Sebelah Gedung B",
+          text: "Porsi mantap, lauknya banyak, harga bersahabat!",
+          rate: 5,
+          time: "2 hari lalu",
+        },
+      ];
+
+      // storage keys
+      const BK = "jr_bookmarks_v2";
+      const ART_KEY = "jr_articles_v1";
+      const REC_KEY = "jr_recipes_v1";
+      const USERS_KEY = "jr_users_v1";
+      const FORUM_KEY = "jr_forum_v1";
+      const REV_KEY = "jr_reviews_v1";
+
+      // load or init
+      let articles =
+        JSON.parse(localStorage.getItem(ART_KEY) || "null") ||
+        defaultArticles.slice();
+      let recipes =
+        JSON.parse(localStorage.getItem(REC_KEY) || "null") ||
+        defaultRecipes.slice();
+      let forum =
+        JSON.parse(localStorage.getItem(FORUM_KEY) || "null") ||
+        defaultForum.slice();
+      let reviews =
+        JSON.parse(localStorage.getItem(REV_KEY) || "null") ||
+        defaultReviews.slice();
+      let bookmarks = JSON.parse(localStorage.getItem(BK) || "[]");
+
+      // helpers
+      const $ = (q) => document.querySelector(q);
+      const $$ = (q) => Array.from(document.querySelectorAll(q));
+
+      function saveAll() {
+        localStorage.setItem(ART_KEY, JSON.stringify(articles));
+        localStorage.setItem(REC_KEY, JSON.stringify(recipes));
+        localStorage.setItem(FORUM_KEY, JSON.stringify(forum));
+        localStorage.setItem(REV_KEY, JSON.stringify(reviews));
+      }
+
+      function renderArticleList(list, container) {
+        container.innerHTML = "";
+        const tpl = document.getElementById("articleTpl");
+        list.forEach((a) => {
+          const node = tpl.content.cloneNode(true);
+          node.querySelector(".thumb").src = a.img || "";
+          node.querySelector(".title").textContent = a.title;
+          node.querySelector(".meta").textContent = a.meta || "";
+          node.querySelector(".excerpt").textContent = a.excerpt || "";
+
+          node
+            .querySelector(".bookmark-btn")
+            .addEventListener("click", () =>
+              toggleBookmark({
+                type: "article",
+                id: a.id,
+                title: a.title,
+                img: a.img,
+              })
+            );
+
+          node
+            .querySelector(".edit-article")
+            .addEventListener("click", () => editArticle(a.id));
+          node.querySelector(".del-article").addEventListener("click", () => {
+            if (confirm("Hapus artikel ini?")) {
+              deleteArticle(a.id);
+            }
+          });
+
+          container.appendChild(node);
+        });
+      }
+
+      function renderRecipeList(list, container) {
+        container.innerHTML = "";
+        const tpl = document.getElementById("recipeTpl");
+        list.forEach((r) => {
+          const node = tpl.content.cloneNode(true);
+          node.querySelector(".thumb").src = r.img || "";
+          node.querySelector(".title").textContent = r.title;
+          node.querySelector(".desc").textContent = r.desc || "";
+          node.querySelector(".r-time").textContent = r.time || "";
+
+          node
+            .querySelector(".viewBtn")
+            .addEventListener("click", () => viewRecipe(r));
+          node
+            .querySelector(".bookmark-btn")
+            .addEventListener("click", () =>
+              toggleBookmark({
+                type: "recipe",
+                id: r.id,
+                title: r.title,
+                img: r.img,
+              })
+            );
+          node
+            .querySelector(".edit-recipe")
+            .addEventListener("click", () => editRecipe(r.id));
+          node.querySelector(".del-recipe").addEventListener("click", () => {
+            if (confirm("Hapus resep ini?")) {
+              deleteRecipe(r.id);
+            }
+          });
+
+          container.appendChild(node);
+        });
+      }
+
+      function renderForum(list, container) {
+        container.innerHTML = "";
+        list.forEach((p) => {
+          const el = document.createElement("div");
+          el.className = "forum-post";
+          el.innerHTML = `<strong>${escape(
+            p.title
+          )}</strong><div class='small'>oleh ${escape(p.name)} • ${escape(
+            p.time
+          )}</div><p>${escape(p.text)}</p>`;
+          container.appendChild(el);
+        });
+      }
+
+      function renderReviews(list, container) {
+        container.innerHTML = "";
+        list.forEach((r) => {
+          const el = document.createElement("div");
+          el.className = "review-item";
+          el.innerHTML = `<strong>${escape(
+            r.title
+          )}</strong> <div class='stars'>★${
+            r.rate
+          }</div><div class='small'>oleh ${escape(r.name)} • ${
+            r.time
+          }</div><p>${escape(r.text)}</p>`;
+          container.appendChild(el);
+        });
+      }
+
+      function renderBookmarks() {
+        const c = $("#bookmarkList");
+        c.innerHTML = "";
+        if (bookmarks.length === 0) {
+          c.innerHTML =
+            '<div class="card">Belum ada bookmark — tandai artikel atau resep dengan 🔖</div>';
+          return;
+        }
+        bookmarks.forEach((b) => {
+          const el = document.createElement("div");
+          el.className = "card";
+          el.innerHTML = `<div style="display:flex;gap:12px;align-items:center"><img src="${
+            b.img ||
+            "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60"
+          }" style="width:80px;height:60px;object-fit:cover;border-radius:8px"><div style="flex:1"><strong>${escape(
+            b.title
+          )}</strong><div class='small'>${
+            b.type
+          }</div></div><div><button class='primary-btn' data-id='${
+            b.id
+          }' data-type='${b.type}'>Hapus</button></div></div>`;
+          c.appendChild(el);
+          el.querySelector("button")?.addEventListener("click", () => {
+            removeBookmark(b.id, b.type);
+          });
+        });
+      }
+
+      function toggleBookmark(item) {
+        const found = bookmarks.find(
+          (b) => b.id === item.id && b.type === item.type
+        );
+        if (found) {
+          bookmarks = bookmarks.filter(
+            (b) => !(b.id === item.id && b.type === item.type)
+          );
+          toast("Bookmark dihapus");
+        } else {
+          bookmarks.push(item);
+          toast("Tersimpan di bookmark");
+        }
+        localStorage.setItem(BK, JSON.stringify(bookmarks));
+        renderBookmarks();
+      }
+      function removeBookmark(id, type) {
+        bookmarks = bookmarks.filter((b) => !(b.id === id && b.type === type));
+        localStorage.setItem(BK, JSON.stringify(bookmarks));
+        renderBookmarks();
+      }
+
+      function viewRecipe(r) {
+        const txt = `Resep: ${r.title}\n\n${r.desc}\nWaktu: ${r.time}`;
+        alert(txt);
+      }
+
+      function escape(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[c])
+        );
+      }
+      function toast(msg) {
+        const t = document.createElement("div");
+        t.textContent = msg;
+        t.style.position = "fixed";
+        t.style.right = "20px";
+        t.style.bottom = "20px";
+        t.style.padding = "8px 12px";
+        t.style.borderRadius = "8px";
+        t.style.background =
+          "linear-gradient(90deg,rgba(124,58,237,0.12),rgba(6,182,212,0.08))";
+        document.body.appendChild(t);
+        setTimeout(() => {
+          t.style.transition = "opacity .3s";
+          t.style.opacity = 0;
+          setTimeout(() => t.remove(), 300);
+        }, 1400);
+      }
+
+      // ----------------- CRUD helpers -----------------
+      function addArticleInteractive() {
+        const title = prompt("Judul artikel:");
+        if (!title) return;
+        const excerpt = prompt("Ringkasan/excerpt:") || "";
+        const img = prompt("URL gambar (opsional):") || "";
+        const id = Date.now();
+        articles.unshift({
+          id,
+          title,
+          meta: "oleh " + (localStorage.getItem("loggedIn") || "Guest"),
+          excerpt,
+          img,
+        });
+        saveAll();
+        renderAll();
+        toast("Artikel dibuat");
+      }
+      function editArticle(id) {
+        const a = articles.find((x) => x.id === id);
+        if (!a) return;
+        const title = prompt("Ubah judul:", a.title);
+        if (!title) return;
+        const excerpt = prompt("Ubah excerpt:", a.excerpt || "") || "";
+        a.title = title;
+        a.excerpt = excerpt;
+        saveAll();
+        renderAll();
+        toast("Artikel diperbarui");
+      }
+      function deleteArticle(id) {
+        articles = articles.filter((x) => x.id !== id);
+        saveAll();
+        renderAll();
+        toast("Artikel dihapus");
+      }
+
+      function addRecipeInteractive() {
+        const title = prompt("Judul resep:");
+        if (!title) return;
+        const desc = prompt("Deskripsi singkat:") || "";
+        const time = prompt("Perkiraan waktu (mis. 30m):") || "";
+        const img = prompt("URL gambar (opsional):") || "";
+        const id = Date.now();
+        recipes.unshift({
+          id,
+          title,
+          desc,
+          time,
+          img:
+            img ||
+            "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60",
+        });
+        saveAll();
+        renderAll();
+        toast("Resep ditambahkan");
+      }
+      function editRecipe(id) {
+        const r = recipes.find((x) => x.id === id);
+        if (!r) return;
+        const title = prompt("Ubah judul:", r.title);
+        if (!title) return;
+        const desc = prompt("Ubah deskripsi:", r.desc || "") || "";
+        const time = prompt("Ubah waktu:", r.time || "") || "";
+        r.title = title;
+        r.desc = desc;
+        r.time = time;
+        saveAll();
+        renderAll();
+        toast("Resep diperbarui");
+      }
+      function deleteRecipe(id) {
+        recipes = recipes.filter((x) => x.id !== id);
+        saveAll();
+        renderAll();
+        toast("Resep dihapus");
+      }
+
+      // ----------------- Auth (simple localStorage) -----------------
+      function saveUser(user, pass) {
+        const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+        users.push({ user, pass });
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+      function checkLogin(user, pass) {
+        const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+        return users.some((u) => u.user === user && u.pass === pass);
+      }
+
+      function logout() {
+        localStorage.removeItem("loggedIn");
+        updateAuthUI();
+        showView("home");
+        toast("Anda keluar");
+      }
+
+      function updateAuthUI() {
+        const logged = localStorage.getItem("loggedIn");
+        $("#loggedUser").textContent = logged || "Guest";
+        const protect = ["artikel", "resep", "review", "forum", "bookmark"];
+        protect.forEach((v) => {
+          const nav = document.querySelector(`[data-view="${v}"]`);
+          if (nav) nav.style.display = logged ? "block" : "none";
+        });
+        $("#logoutBtn").style.display = logged ? "inline-block" : "none";
+      }
+
+      // ----------------- render all -----------------
+      function renderAll() {
+        renderArticleList(articles, $("#homeArticles"));
+        renderArticleList(articles, $("#articleList"));
+        renderRecipeList(recipes, $("#homeRecipes"));
+        renderRecipeList(recipes, $("#recipeList"));
+        renderForum(forum, $("#homeForum"));
+        renderForum(forum, $("#forumList"));
+        renderReviews(reviews, $("#reviewList"));
+        renderBookmarks();
+      }
+
+      // ----------------- listeners -----------------
+      document.addEventListener("DOMContentLoaded", () => {
+        renderAll();
+
+        // nav
+        $$("#nav button").forEach((b) =>
+          b.addEventListener("click", () => {
+            $$("#nav button").forEach((x) => x.classList.remove("active"));
+            b.classList.add("active");
+            showView(b.dataset.view);
+          })
+        );
+
+        $("#globalSearch").addEventListener("input", (e) => {
+          const q = e.target.value.toLowerCase();
+          renderArticleList(
+            articles.filter(
+              (a) =>
+                a.title.toLowerCase().includes(q) ||
+                (a.excerpt || "").toLowerCase().includes(q)
+            ),
+            $("#articleList")
+          );
+          renderRecipeList(
+            recipes.filter((r) => r.title.toLowerCase().includes(q)),
+            $("#recipeList")
+          );
+        });
+
+        // forms
+        $("#forumForm").addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          const n = $("#fName").value.trim();
+          const t = $("#fTitle").value.trim();
+          const txt = $("#fText").value.trim();
+          if (!n || !t) return;
+          forum.unshift({
+            id: Date.now(),
+            name: n,
+            title: t,
+            text: txt,
+            time: "baru saja",
+          });
+          saveAll();
+          renderForum(forum, $("#forumList"));
+          $("#fName").value = "";
+          $("#fTitle").value = "";
+          $("#fText").value = "";
+          toast("Topik dibuat");
+        });
+
+        $("#reviewForm").addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          const n = $("#rName").value.trim();
+          const t = $("#rTitle").value.trim();
+          const txt = $("#rText").value.trim();
+          const rate = $("#rRate").value;
+          if (!n || !t) return;
+          reviews.unshift({
+            id: Date.now(),
+            name: n,
+            title: t,
+            text: txt,
+            rate: rate,
+            time: "baru saja",
+          });
+          saveAll();
+          renderReviews(reviews, $("#reviewList"));
+          $("#rName").value = "";
+          $("#rTitle").value = "";
+          $("#rText").value = "";
+          toast("Review terkirim");
+        });
+
+        $("#openAddRecipe").addEventListener("click", () => {
+          addRecipeInteractive();
+        });
+        $("#quickAdd").addEventListener("click", () => {
+          showView("resep");
+          toast("Siap tambah resep!");
+        });
+
+        $("#sortRecipe").addEventListener("change", (e) => {
+          const v = e.target.value;
+          if (v === "time") {
+            renderRecipeList(
+              recipes
+                .slice()
+                .sort((a, b) => parseInt(a.time) - parseInt(b.time)),
+              $("#recipeList")
+            );
+          } else if (v === "new") {
+            renderRecipeList(
+              recipes.slice().sort((a, b) => b.id - a.id),
+              $("#recipeList")
+            );
+          } else {
+            renderRecipeList(recipes, $("#recipeList"));
+          }
+        });
+
+        // login/register handlers
+        $("#registerForm")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const u = $("#regUser").value.trim();
+          const p = $("#regPass").value;
+          if (!u || !p) return alert("Lengkapi data");
+          saveUser(u, p);
+          alert("Akun berhasil dibuat!");
+          localStorage.setItem("loggedIn", u);
+          updateAuthUI();
+          showView("artikel");
+          renderAll();
+        });
+
+        $("#loginFormInline")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const u = $("#loginUserInline").value.trim();
+          const p = $("#loginPassInline").value;
+          if (!u || !p) return alert("Lengkapi data");
+          if (checkLogin(u, p)) {
+            localStorage.setItem("loggedIn", u);
+            alert("Login berhasil!");
+            updateAuthUI();
+            showView("artikel");
+            renderAll();
+          } else {
+            alert("Akun tidak ditemukan! (pastikan sudah daftar)");
+          }
+        });
+
+        // sidebar logout
+        $("#logoutBtn").addEventListener("click", () => logout());
+
+        // add article button
+        $("#addArticleBtn").addEventListener("click", () =>
+          addArticleInteractive()
+        );
+
+        // inline quick login in original login form (for backward compat)
+        document
+          .getElementById("loginForm")
+          ?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const u = $("#loginUser")?.value.trim();
+            const p = $("#loginPass")?.value;
+            if (checkLogin(u, p)) {
+              localStorage.setItem("loggedIn", u);
+              alert("Login berhasil!");
+              updateAuthUI();
+              showView("artikel");
+              renderAll();
+            } else {
+              alert("Akun tidak ditemukan!");
+            }
+          });
+
+        // prepare users storage if empty: create demo user: demo/demo
+        const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+        if (users.length === 0) {
+          localStorage.setItem(
+            USERS_KEY,
+            JSON.stringify([{ user: "demo", pass: "demo" }])
+          );
+        }
+
+        updateAuthUI();
+      });
+
+      function showView(name) {
+        $$(".view").forEach((v) => (v.style.display = "none"));
+        const el = document.getElementById(name);
+        if (el) el.style.display = "block";
+        if (name === "bookmark") renderBookmarks();
+      }
+
+      // run initial render
+      renderAll();
+    </script>
+  </body>
+</html>
